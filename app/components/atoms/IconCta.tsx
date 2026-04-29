@@ -1,10 +1,22 @@
-import Image from "next/image";
+"use client";
 
-export default function Banner() {
+import Image from "next/image";
+import { useState } from "react";
+
+export default function IconCta() {
+	const [active, setActive] = useState(false);
+	
 	return (
-		<div className="relative w-full h-full flex items-center justify-center ">
+		<div className="group relative w-full h-full flex items-center justify-center "
+			onTouchStart={() => setActive(true)}
+			onTouchEnd={() => setActive(false)}
+		>
 			<Image
-				className="absolute z-1"
+				className={`
+					absolute z-10 transition-transform
+					group-hover:animate-[spin_2s_linear_infinite]
+					${active ? 'animate-[spin_2s_linear_infinite]' : ''}
+				`}
 				src="/assets/icons/Music_shape.svg"
 				alt="discover icon background"
 				fill
