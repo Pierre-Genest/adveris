@@ -6,6 +6,7 @@ type Props = {
 	tag: string;
 	title: string;
 	descritption: string;
+	active: boolean
 };
 
 export default function Cards({
@@ -14,10 +15,11 @@ export default function Cards({
 	tag,
 	title,
 	descritption,
+	active
 }: Props) {
 	return (
 		<div className="relative flex flex-col gap-4 w-[19.125rem] max-w-[100%] h-fit">
-			<div className="h-[26.25rem] w-full">
+			<div className={`h-[26.25rem] w-full transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-[40%]'}`}>
 				<ImageBlur src={src} alt="card image" />
 			</div>
 			<div className="w-full flex flex-col items-start gap-2">
