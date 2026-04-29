@@ -20,8 +20,6 @@ type Actualities = {
 	descritption: string
 }
 
-
-
 export default function Actuality({ title, description }: Props) {
 
 	const actualities: Actualities[] = [
@@ -60,7 +58,7 @@ export default function Actuality({ title, description }: Props) {
 					<div key={index} className="h-fit w-fit">
 						<Cards src={item.src} 
 							date={item.date} 
-							tag={item.tag} 
+							tag={[item.tag]} 
 							title={item.title} 
 							descritption={item.descritption} 
 						/>
