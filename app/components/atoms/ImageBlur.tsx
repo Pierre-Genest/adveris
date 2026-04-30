@@ -13,6 +13,7 @@ export default function ImageBlur({ src, alt }: Props) {
 				src={src}
 				alt={alt}
 				fill
+				sizes="(max-width: 768px) 100vw, 33vw"
 			/>
 			<div className="absolute inset-0 bg-[linear-gradient(270deg,#B551D9_18.63%,#D50A95_50%)] opacity-60" />
 		</div>

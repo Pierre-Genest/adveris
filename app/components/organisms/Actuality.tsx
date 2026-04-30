@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react";
 import { 
 	Description, 
 	Title 
@@ -20,9 +23,8 @@ type Actualities = {
 	descritption: string
 }
 
-
-
 export default function Actuality({ title, description }: Props) {
+	const [active, setActive] = useState(-1);
 
 	const actualities: Actualities[] = [
 		{
@@ -50,19 +52,31 @@ export default function Actuality({ title, description }: Props) {
 	]
 
 	return (
-		<div className="flex flex-col items-center pt-16 gap-4">
+		<div className="flex flex-col items-center py-16 gap-4">
 			<div className="flex flex-col text-center max-w-[38rem] px-4">
 				<Title text={title} />
 				<Description text={description} />
 			</div>
 			<div className="flex flex-wrap justify-center gap-32">
 				{actualities.map((item, index) => (
-					<div key={index} className="h-fit w-fit">
+					<div key={index} 
+						className="h-fit w-fit flex flex-col items-center gap-8"
+						onMouseOver={() => setActive(index)}
+						onMouseLeave={() => setActive(-1)}
+					>
+						<div
+							className={`
+								bg-gradient-to-t from-pink-500 to-purple-500 
+								transition-all duration-300 w-[1px]
+								${active === index ? "opacity-100 h-[5rem]" : "opacity-0 h-[0px]"}
+							`}
+						/>
 						<Cards src={item.src} 
 							date={item.date} 
 							tag={item.tag} 
 							title={item.title} 
-							descritption={item.descritption} 
+							descritption={item.descritption}
+							active={active === index || active === -1}
 						/>
 					</div>	
 				))}

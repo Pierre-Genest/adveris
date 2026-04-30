@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { 
+  Darker_Grotesque, 
+  Open_Sans 
+} from "next/font/google";
+
 import "./globals.css";
+
+const darkerGrotesque = Darker_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-darker-grotesque",
+});
+
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-open-sans",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -14,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={'h-full antialiased'}
+      className={`h-full antialiased ${darkerGrotesque.variable} ${openSans.variable}`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
