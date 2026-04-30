@@ -2,6 +2,7 @@ import {
   Actuality,
   Banner, 
   HeroImage,
+  KeyBanner,
   StrateParagraph
 } from "./components";
 
@@ -30,6 +31,7 @@ export default function Home() {
           title={"Lorem ipsum dolor\ndonec sed odio."}
           description="Donec sed odio dui. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus."
         />
+        <KeyBanner title={"Nos Chiffre clés"} />
       </div>
     </div>
   );
