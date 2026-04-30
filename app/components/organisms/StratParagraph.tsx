@@ -29,7 +29,7 @@ export default function StrateParagraph({ title, text, cta, src, alt }: Props) {
 			</div>
 
 			<div className="relative w-full max-w-[471px] aspect-[471/672] flex items-end">
-				<ImageBlur src={src} alt={alt} />
+				<ImageBlur src={src} alt={alt} priority />
 			</div>
     </div>
   )
