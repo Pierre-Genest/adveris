@@ -1,4 +1,8 @@
-import { Banner, BottomRules, PostList, Title } from "../../components";
+import { 
+  BottomRules, 
+  PostList, 
+  Title
+} from "../../components";
 
 type Props = {
   searchParams: Promise<{ page?: string }>;

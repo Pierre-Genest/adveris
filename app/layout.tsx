@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { 
-  Darker_Grotesque, 
-  Open_Sans 
-} from "next/font/google";
+import { Darker_Grotesque, Open_Sans } from "next/font/google";
+
 
 import "./globals.css";
 
