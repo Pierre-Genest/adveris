@@ -24,11 +24,11 @@ export default function StrateParagraph({ title, text, cta, src, alt }: Props) {
 					<div className="relative w-[5rem] h-[5rem] flex items-center justify-center">
 						<IconCta/>
 					</div>
-					<div className="text-[1rem] font-sans tracking-[7px]">{cta}</div>
+					<div className="font-open-sans font-normal text-[14px] leading-[24px] tracking-[7px]">{cta}</div>
 				</div>
 			</div>
 
-			<div className="relative w-[30rem] h-[49.5rem] flex items-end">
+			<div className="relative w-full max-w-[471px] aspect-[471/672] flex items-end">
 				<ImageBlur src={src} alt={alt} />
 			</div>
     </div>

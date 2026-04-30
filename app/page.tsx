@@ -14,7 +14,8 @@ export default function Home() {
       <div className="relative h-[100dvh] w-full z-1">
         <div className="fixed h-full w-full">
           <HeroImage 
-            text={"Les meilleurs podcasts\nde musique"}
+            text="Les meilleurs podcasts"
+            boldText="de musique"
             alt="music time"
             src="/assets/images/hero.jpg"
           />
