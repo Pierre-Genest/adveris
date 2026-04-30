@@ -16,6 +16,7 @@ export default function HeroImage({ text, src, alt }: Props) {
           className="relative object-cover"
           priority
           fill
+          sizes="100vw"
         />
       </div>
       <div className="font-grotesque font-normal text-[5rem] leading-[5.5rem] text-center text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] z-2 whitespace-pre-wrap px-4">
