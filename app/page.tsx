@@ -1,6 +1,7 @@
-import { 
+import {
   Actuality,
-  Banner, 
+  Banner,
+  BottomRules,
   HeroImage,
   KeyBanner,
   StrateParagraph
@@ -32,6 +33,10 @@ export default function Home() {
           description="Donec sed odio dui. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus."
         />
         <KeyBanner title={"Nos Chiffre clés"} />
+        <BottomRules 
+          company="my.podcast 2022" 
+          text="Maquette réalisé par Adveris dans le cadre d&apos;un exercice d&apos;intégration web"
+        />
       </div>
     </div>
   );
