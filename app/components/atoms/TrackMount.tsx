@@ -8,9 +8,10 @@ type Props = {
 };
 
 export default function TrackMount({ goal, props }: Props) {
+  const trackingKey = props ? `${goal}:${JSON.stringify(props)}` : goal;
   useEffect(() => {
     trackOnce(goal, props);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [trackingKey]);
   return null;
 }
