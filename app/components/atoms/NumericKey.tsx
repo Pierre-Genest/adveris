@@ -44,7 +44,7 @@ export default function NumericKey({ numeric, text, duration }: Props) {
 
   return (
     <div ref={containerRef} className="flex flex-col items-center max-w-[15.5rem]">
-      <div className="text-center text-[8rem] font-medium leading-[8rem]">{display}</div>
+      <div className="font-grotesque text-center text-[8rem] font-medium leading-[8rem]">{display}</div>
       <Description text={text} />
     </div>
   );
