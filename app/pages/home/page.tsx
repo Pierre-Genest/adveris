@@ -5,6 +5,7 @@ import {
   HeroImage,
   KeyBanner,
   StrateParagraph,
+  TrackMount,
   TrackVisible,
 } from "../../components";
 

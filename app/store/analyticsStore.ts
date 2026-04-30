@@ -24,8 +24,7 @@ export function trackOnce(goal: string, props?: Record<string, string | number |
   const key = props ? `${goal}:${JSON.stringify(props)}` : goal;
   if (hasSent(key)) return;
 
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "";
-  fetch(`${base}/api/analytics`, {
+  fetch("/api/analytics", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ goal, props, url: window.location.href }),

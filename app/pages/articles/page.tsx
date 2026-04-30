@@ -1,7 +1,8 @@
-import { 
-  BottomRules, 
-  PostList, 
-  Title
+import {
+  BottomRules,
+  PostList,
+  Title,
+  TrackMount,
 } from "../../components";
 
 type Props = {
@@ -14,6 +15,7 @@ export default async function Articles({ searchParams }: Props) {
 
   return (
     <div className="relative">
+      <TrackMount goal="services_article" props={{ page: currentPage }} />
       <div className="relative z-2 bg-[#020017] min-h-screen py-[2rem]">
         <div className="flex flex-col items-center gap-4 px-4 pb-8 text-center text-white">
           <Title text="Articles" />

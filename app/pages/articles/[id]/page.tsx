@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Banner, BottomRules } from "../../../components";
+import { Banner, BottomRules, TrackMount } from "../../../components";
 
 type Post = {
   id: number;
@@ -16,8 +16,8 @@ type Props = {
 };
 
 async function getPost(id: string): Promise<Post> {
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
-  const res = await fetch(`${base}/api/posts/${id}`, {
+  const base = process.env.NEXT_EXTERNAL_DUMMY_URL ?? "https://dummyjson.com";
+  const res = await fetch(`${base}/posts/${id}`, {
     next: { revalidate: 3600 },
   });
   if (!res.ok) notFound();
@@ -30,6 +30,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <div className="relative">
+      <TrackMount goal="services_article" props={{ article_id: post.id }} />
       <Banner />
       <div className="relative z-2 bg-[#020017] min-h-screen pt-[8rem] pb-0">
         <div className="max-w-[48rem] mx-auto px-8 py-16 flex flex-col gap-8">

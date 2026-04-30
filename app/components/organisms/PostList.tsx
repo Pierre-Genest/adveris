@@ -17,12 +17,13 @@ type PostsResponse = {
 };
 
 async function getPosts(page: number): Promise<PostsResponse> {
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const base = process.env.NEXT_EXTERNAL_DUMMY_URL ?? "https://dummyjson.com";
   const skip = (page - 1) * LIMIT;
-  const res = await fetch(`${base}/api/posts?skip=${skip}`, {
+  const res = await fetch(`${base}/posts?limit=${LIMIT}&skip=${skip}`, {
     next: { revalidate: 3600 },
   });
-  return res.json();
+  const data = await res.json();
+  return { posts: data.posts, total: data.total };
 }
 
 type Props = {
