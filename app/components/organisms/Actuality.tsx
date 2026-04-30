@@ -52,7 +52,7 @@ export default function Actuality({ title, description }: Props) {
 	]
 
 	return (
-		<div className="flex flex-col items-center pt-16 gap-4">
+		<div className="flex flex-col items-center py-16 gap-4">
 			<div className="flex flex-col text-center max-w-[38rem] px-4">
 				<Title text={title} />
 				<Description text={description} />
